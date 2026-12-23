@@ -18,8 +18,8 @@ const programData = {
                     ],
                     // 🎬 ВИДЕОУРОК для темы 1.1
                     video: {
-                        src: "videos/urok-1-1.mp4",
-                        poster: "posters/urok-1-1.jpg",
+                        src: "urok-1-1.mp4",
+                        poster: "urok-1-1.jpg",
                         title: "Видеоурок: Битва со сцеплением — как шины держат дорогу"
                     },
                     formulas: [
