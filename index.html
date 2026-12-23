@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Физика вокруг нас: Невидимые силы нашего мира</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon">⚛️</span>
+                <span class="logo-text">Физика вокруг нас</span>
+            </div>
+            <nav class="nav" id="mainNav">
+                <a href="#" data-screen="home" class="nav-link active">Главная</a>
+                <a href="#" data-screen="program" class="nav-link">Программа</a>
+                <a href="#" data-screen="lab" class="nav-link">Лаборатория</a>
+                <a href="#" data-screen="profile" class="nav-link" id="profileLink" style="display:none;">Кабинет</a>
+                <a href="#" data-screen="login" class="nav-link" id="loginLink">Войти</a>
+                <a href="#" id="logoutLink" class="nav-link" style="display:none;">Выйти</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="screen-home" class="screen active">
+        <div class="hero">
+            <div class="container">
+                <h1 class="hero-title">Физика вокруг нас: <span class="highlight">Невидимые силы нашего мира</span></h1>
+                <p class="hero-subtitle">Виртуальная образовательная программа для школьников 7-9 классов</p>
+                <p class="hero-description">Изучайте физику через видеоуроки, интерактивные симуляции и увлекательные задания.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showScreen('program')">Начать обучение</button>
+                    <button class="btn btn-secondary" onclick="showScreen('lab')">Виртуальная лаборатория</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container features">
+            <div class="feature-card">
+                <div class="feature-icon">🛣️</div>
+                <h3>Дороги</h3>
+                <p>Трение, давление, тепловое расширение</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚜</div>
+                <h3>Сельское хозяйство</h3>
+                <p>Теплицы, гидравлика, дроны-агрономы</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🩺</div>
+                <h3>Медицина</h3>
+                <p>УЗИ, рентген, МРТ, лазеры</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛂</div>
+                <h3>Безопасность</h3>
+                <p>Металлодетекторы, интроскопы, датчики</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="screen-program" class="screen">
+        <div class="container">
+            <h2 class="section-title">Программа курса</h2>
+            <p class="section-subtitle">Нажмите на тему, чтобы изучить теорию, посмотреть видеоурок и выполнить упражнения</p>
+            
+            <div class="block-selector">
+                <button class="block-btn active" data-block="1">🛣️ Дороги</button>
+                <button class="block-btn" data-block="2">🚜 Сельское хозяйство</button>
+                <button class="block-btn" data-block="3">🩺 Медицина</button>
+                <button class="block-btn" data-block="4">🛂 Безопасность</button>
+            </div>
+
+            <div id="block-content" class="block-content"></div>
+        </div>
+    </section>
+
+    <section id="screen-lab" class="screen">
+        <div class="container">
+            <h2 class="section-title">Виртуальная лаборатория</h2>
+            <p class="section-subtitle">Выберите симуляцию для изучения физических явлений</p>
+
+            <div class="lab-selector">
+                <button class="lab-btn" data-lab="braking">🚗 Тормозной путь</button>
+                <button class="lab-btn" data-lab="expansion">🌉 Тепловое расширение</button>
+                <button class="lab-btn" data-lab="pressure">🚛 Давление</button>
+                <button class="lab-btn" data-lab="greenhouse">🌱 Теплица</button>
+                <button class="lab-btn" data-lab="hydraulics">⚙️ Гидравлика</button>
+                <button class="lab-btn" data-lab="dropper">💉 Капельница</button>
+                <button class="lab-btn" data-lab="metal">🔍 Металлодетектор</button>
+                <button class="lab-btn" data-lab="smoke">💨 Датчик дыма</button>
+            </div>
+
+            <div id="lab-workspace" class="lab-workspace">
+                <div class="lab-placeholder">
+                    <p>Выберите симуляцию из списка выше</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="screen-login" class="screen">
+        <div class="container auth-container">
+            <div class="auth-card">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Вход</button>
+                    <button class="auth-tab" data-tab="register">Регистрация</button>
+                </div>
+
+                <form id="loginForm" class="auth-form">
+                    <h3>Вход в личный кабинет</h3>
+                    <div class="form-group">
+                        <label>Имя пользователя</label>
+                        <input type="text" id="loginUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Пароль</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Войти</button>
+                    <p id="loginError" class="error-message"></p>
+                </form>
+
+                <form id="registerForm" class="auth-form" style="display:none;">
+                    <h3>Регистрация</h3>
+                    <div class="form-group">
+                        <label>Имя</label>
+                        <input type="text" id="regName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Класс</label>
+                        <select id="regClass" required>
+                            <option value="">Выберите класс</option>
+                            <option value="7">7 класс</option>
+                            <option value="8">8 класс</option>
+                            <option value="9">9 класс</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Имя пользователя</label>
+                        <input type="text" id="regUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Пароль</label>
+                        <input type="password" id="regPassword" required minlength="4">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Зарегистрироваться</button>
+                    <p id="regError" class="error-message"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="screen-profile" class="screen">
+        <div class="container">
+            <h2 class="section-title">Личный кабинет</h2>
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profileAvatar">👤</div>
+                    <div class="profile-info">
+                        <h3 id="profileName">Имя пользователя</h3>
+                        <p id="profileClass">Класс</p>
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="statCompleted">0</div>
+                        <div class="stat-label">Выполнено упражнений</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="statLabs">0</div>
+                        <div class="stat-label">Лабораторных работ</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="statPoints">0</div>
+                        <div class="stat-label">Баллов</div>
+                    </div>
+                </div>
+                <div class="profile-progress">
+                    <h4>Прогресс по блокам</h4>
+                    <div class="progress-item">
+                        <span>🛣️ Дороги</span>
+                        <div class="progress-bar"><div class="progress-fill" id="progress1" style="width: 0%"></div></div>
+                        <span id="progress1text">0%</span>
+                    </div>
+                    <div class="progress-item">
+                        <span>🚜 Сельское хозяйство</span>
+                        <div class="progress-bar"><div class="progress-fill" id="progress2" style="width: 0%"></div></div>
+                        <span id="progress2text">0%</span>
+                    </div>
+                    <div class="progress-item">
+                        <span>🩺 Медицина</span>
+                        <div class="progress-bar"><div class="progress-fill" id="progress3" style="width: 0%"></div></div>
+                        <span id="progress3text">0%</span>
+                    </div>
+                    <div class="progress-item">
+                        <span>🛂 Безопасность</span>
+                        <div class="progress-bar"><div class="progress-fill" id="progress4" style="width: 0%"></div></div>
+                        <span id="progress4text">0%</span>
+                    </div>
+                </div>
+                <div class="profile-exercises">
+                    <h4>Выполненные упражнения</h4>
+                    <div id="exercisesList" class="exercises-list"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Заголовок</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div id="modalBody" class="modal-body"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Физика вокруг нас. Образовательная программа для школьников 7-9 классов.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
